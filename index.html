@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tarangini Packaging — A Company's Story</title>
+<meta name="description" content="Nine years of Tarangini Packaging Private Limited told from its filings: growth, a loss-making dip, recovery — and the data problems hidden in the records.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">A company's story · told from its filings</p>
+  <h1>Tarangini Packaging</h1>
+  <p class="sub">Private Limited · incorporated 11 July 2016</p>
+  <p class="lede" id="lede">Loading the filings…</p>
+  <div class="stat-row" id="stats"></div>
+  <p class="fineprint">Fictional company and figures, supplied for this project. Every number below is computed in your browser from <code>data/filings.json</code> — nothing is hard-coded.</p>
+</header>
+
+<main>
+  <section aria-labelledby="chart-h">
+    <h2 id="chart-h">Revenue and profit, year by year</h2>
+    <p class="section-note">All figures converted to ₹ lakhs. The missing 2020-21 year is left as a gap, and 2023-24 is flagged rather than quietly fixed.</p>
+    <div class="controls" role="group" aria-label="Chart controls">
+      <button type="button" id="toggle-unit" aria-pressed="false">View 2023-24 as ₹8.91 crore (likely unit error)</button>
+    </div>
+    <div id="chart" class="chart-card"></div>
+    <div class="legend">
+      <span><i class="swatch revenue"></i>Revenue</span>
+      <span><i class="swatch profit"></i>Profit</span>
+      <span><i class="swatch loss"></i>Loss</span>
+      <span><i class="swatch flagged"></i>Flagged figure</span>
+    </div>
+    <div class="table-wrap">
+      <table id="years-table">
+        <caption>Cleaned accounts by financial year</caption>
+        <thead><tr><th>Year</th><th>Revenue</th><th>Profit</th><th>Margin</th><th>Revenue change</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="timeline-h">
+    <h2 id="timeline-h">The story, filing by filing</h2>
+    <p class="section-note">Every filing in date order — incorporation, funding, the loan, the director change, and each set of accounts.</p>
+    <ol class="timeline" id="timeline"></ol>
+  </section>
+
+  <section aria-labelledby="issues-h">
+    <h2 id="issues-h">Data problems found — and how they were handled</h2>
+    <p class="section-note">Seven problems were hiding in 19 filings. Three could be fixed safely; the rest are flagged, never silently corrected.</p>
+    <div id="issues" class="issues"></div>
+  </section>
+
+  <section aria-labelledby="method-h" class="method">
+    <h2 id="method-h">How this page was built</h2>
+    <p>The page loads the raw <code>filings.json</code>, then a small cleaning module (<code>cleaning.js</code>) parses both date formats, converts rupees/lakhs/crores to one unit, removes the duplicate, lets the revised accounts supersede the original, and flags everything it cannot safely fix. The chart, table, timeline and issue cards are all rendered from that cleaned output, and automated tests check the cleaning rules against the real data.</p>
+  </section>
+</main>
+
+<footer>
+  <p>Built by Bhumika Rupwani for the FileSure AI Builder project round. Company and figures are made up, as stated in the source data.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
